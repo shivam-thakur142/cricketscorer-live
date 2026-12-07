@@ -1,0 +1,6 @@
+{
+  "name": "CricketScorer Offline",
+  "description": "Comprehensive offline cricket scoring app to create matches, manage teams and players, score ball-by-ball, and view complete statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
