@@ -86,7 +86,7 @@ export const OverLogCommentary: React.FC<OverLogCommentaryProps> = ({ match, onD
               title="Undo and delete the last recorded delivery in this innings"
             >
               <Undo2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>Undo / Delete Last Ball</span>
+              <span>Undo<span className="hidden sm:inline"> Last Ball</span></span>
             </button>
           )}
         </div>

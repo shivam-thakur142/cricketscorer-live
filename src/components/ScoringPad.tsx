@@ -34,16 +34,16 @@ export const ScoringPad: React.FC<ScoringPadProps> = ({
 
   return (
     <div className="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
           Ball Scoring Keypad
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             disabled={!canUndo}
             onClick={onUndoClick}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border ${
               canUndo
                 ? 'bg-slate-800 hover:bg-rose-950/40 text-slate-200 hover:text-rose-300 border-slate-700 hover:border-rose-700/60 active:scale-95'
                 : 'bg-slate-950 text-slate-600 border-slate-900 cursor-not-allowed opacity-50'
@@ -52,13 +52,13 @@ export const ScoringPad: React.FC<ScoringPadProps> = ({
             aria-label="Undo last ball"
           >
             <Undo2 className="w-3.5 h-3.5 text-rose-400" />
-            <span>Undo / Delete Ball</span>
+            <span>Undo<span className="hidden sm:inline"> / Delete Ball</span></span>
           </button>
           <button
             type="button"
             disabled={disabled}
             onClick={onSwapStrikeClick}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition active:scale-95"
+            className="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition active:scale-95"
             title="Swap batsman strike"
           >
             <ArrowLeftRight className="w-3.5 h-3.5 text-emerald-400" />

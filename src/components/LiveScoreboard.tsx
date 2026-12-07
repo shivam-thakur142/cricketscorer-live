@@ -153,73 +153,76 @@ export const LiveScoreboard: React.FC<LiveScoreboardProps> = ({
         </div>
 
         {/* Batsmen At Crease (7 cols) */}
-        <div className="md:col-span-7 bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-2">
+        <div className="md:col-span-7 bg-slate-950/60 p-2.5 sm:p-3 rounded-xl border border-slate-800 space-y-2 min-w-0">
           {/* Header row */}
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 border-b border-slate-800/80 pb-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 border-b border-slate-800/80 pb-1 gap-2">
             <span>Batsman</span>
-            <div className="flex items-center gap-3 font-mono">
-              <span className="w-8 text-right">R</span>
+            <div className="flex items-center gap-2 sm:gap-3 font-mono shrink-0">
+              <span className="w-7 sm:w-8 text-right">R</span>
               <span className="w-6 text-right">B</span>
               <span className="w-5 text-right">4s</span>
               <span className="w-5 text-right">6s</span>
-              <span className="w-12 text-right">SR</span>
+              <span className="w-10 sm:w-12 text-right">SR</span>
             </div>
           </div>
 
           {/* Striker Row */}
-          <div className="flex items-center justify-between text-xs py-0.5 bg-emerald-950/20 px-1.5 rounded-lg border border-emerald-900/30">
-            <div className="flex items-center gap-1.5 min-w-0">
+          <div className="flex items-center justify-between gap-2 text-xs py-0.5 bg-emerald-950/20 px-1.5 rounded-lg border border-emerald-900/30">
+            <div className="flex items-center gap-1 min-w-0">
               <span className="text-emerald-400 font-bold shrink-0">🏏</span>
               <span className="font-bold text-white truncate">{resolvedStrikerName}</span>
-              <span className="text-emerald-400 text-[10px] font-bold">*</span>
+              <span className="text-emerald-400 text-[10px] font-bold shrink-0">*</span>
               {onChangeBatsmanClick && (
                 <button
+                  type="button"
                   onClick={() => onChangeBatsmanClick(true)}
-                  className="text-[10px] text-emerald-400/80 hover:text-emerald-300 underline ml-0.5"
+                  className="text-[10px] text-emerald-400/80 hover:text-emerald-300 underline ml-0.5 shrink-0"
                   title="Change batsman on strike"
                 >
                   Change
                 </button>
               )}
             </div>
-            <div className="flex items-center gap-3 font-mono tabular-nums shrink-0">
-              <span className="w-8 text-right font-black text-white text-sm">{striker?.runs || 0}</span>
+            <div className="flex items-center gap-2 sm:gap-3 font-mono tabular-nums shrink-0">
+              <span className="w-7 sm:w-8 text-right font-black text-white text-sm">{striker?.runs || 0}</span>
               <span className="w-6 text-right text-slate-400">{striker?.balls || 0}</span>
               <span className="w-5 text-right text-emerald-400">{striker?.fours || 0}</span>
               <span className="w-5 text-right text-purple-400">{striker?.sixes || 0}</span>
-              <span className="w-12 text-right text-slate-300 font-semibold">{striker?.strikeRate || 0}</span>
+              <span className="w-10 sm:w-12 text-right text-slate-300 font-semibold">{striker?.strikeRate || 0}</span>
             </div>
           </div>
 
           {/* Non-Striker Row */}
-          <div className="flex items-center justify-between text-xs py-0.5 px-1.5">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="w-4"></span>
+          <div className="flex items-center justify-between gap-2 text-xs py-0.5 px-1.5">
+            <div className="flex items-center gap-1 min-w-0">
+              <span className="w-4 shrink-0"></span>
               <span className="font-medium text-slate-300 truncate">{resolvedNonStrikerName}</span>
               {onChangeBatsmanClick && (
                 <button
+                  type="button"
                   onClick={() => onChangeBatsmanClick(false)}
-                  className="text-[10px] text-slate-400 hover:text-slate-200 underline ml-0.5"
+                  className="text-[10px] text-slate-400 hover:text-slate-200 underline ml-0.5 shrink-0"
                   title="Change non-striker batsman"
                 >
                   Change
                 </button>
               )}
             </div>
-            <div className="flex items-center gap-3 font-mono tabular-nums shrink-0">
-              <span className="w-8 text-right font-bold text-slate-200">{nonStriker?.runs || 0}</span>
+            <div className="flex items-center gap-2 sm:gap-3 font-mono tabular-nums shrink-0">
+              <span className="w-7 sm:w-8 text-right font-bold text-slate-200">{nonStriker?.runs || 0}</span>
               <span className="w-6 text-right text-slate-400">{nonStriker?.balls || 0}</span>
               <span className="w-5 text-right text-slate-400">{nonStriker?.fours || 0}</span>
               <span className="w-5 text-right text-slate-400">{nonStriker?.sixes || 0}</span>
-              <span className="w-12 text-right text-slate-400">{nonStriker?.strikeRate || 0}</span>
+              <span className="w-10 sm:w-12 text-right text-slate-400">{nonStriker?.strikeRate || 0}</span>
             </div>
           </div>
 
           {/* Crease action bar */}
-          <div className="pt-1 flex items-center justify-between">
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
             <button
+              type="button"
               onClick={onSwapStrike}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-[11px] font-semibold text-slate-200 border border-slate-700 transition"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-[11px] font-semibold text-slate-200 border border-slate-700 transition shrink-0"
               title="Rotate / Swap batsman on strike"
             >
               <ArrowLeftRight className="w-3 h-3 text-emerald-400" />
@@ -258,11 +261,11 @@ export const LiveScoreboard: React.FC<LiveScoreboardProps> = ({
         </div>
 
         {/* Current Over Delivery Pills */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400 font-medium">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="text-xs text-slate-400 font-medium shrink-0">
             Over {currentOverIndex + 1}:
           </span>
-          <div className="flex items-center gap-1.5 min-h-[32px]">
+          <div className="flex flex-wrap items-center gap-1.5 min-h-[28px]">
             {currentOverBalls.length === 0 ? (
               <span className="text-xs text-slate-600 italic">No balls bowled yet in this over</span>
             ) : (
@@ -300,7 +303,7 @@ export const LiveScoreboard: React.FC<LiveScoreboardProps> = ({
                   <span
                     key={b.id}
                     title={b.commentary}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono border shadow-sm ${badgeClass}`}
+                    className={`min-w-[1.75rem] h-7 px-1 rounded-full flex items-center justify-center text-[11px] font-mono border shadow-sm ${badgeClass}`}
                   >
                     {label}
                   </span>
@@ -309,7 +312,7 @@ export const LiveScoreboard: React.FC<LiveScoreboardProps> = ({
             )}
           </div>
           {currentOverBalls.length > 0 && (
-            <span className="text-xs font-mono font-bold text-slate-300 ml-1">
+            <span className="text-xs font-mono font-bold text-slate-300 shrink-0">
               = {runsThisOver}r
             </span>
           )}

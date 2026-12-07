@@ -550,7 +550,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans overflow-x-hidden">
       {/* Top Application Bar */}
       <Header
         currentMatch={currentMatch}
@@ -570,7 +570,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+      <main className="flex-1 max-w-6xl w-full min-w-0 mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
         {!currentMatch ? (
           /* Empty State */
           <div className="py-20 text-center space-y-4 max-w-md mx-auto">
