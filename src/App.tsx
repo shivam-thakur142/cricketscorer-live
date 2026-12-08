@@ -41,6 +41,7 @@ import { InningsBreakModal } from './components/InningsBreakModal';
 import { MatchCompletedModal } from './components/MatchCompletedModal';
 import { MatchesArchiveModal } from './components/MatchesArchiveModal';
 import { EditTeamsPlayersModal } from './components/EditTeamsPlayersModal';
+import { MatchHistory } from './components/MatchHistory';
 import {
   ClipboardList,
   FileText,
@@ -50,6 +51,7 @@ import {
   ArrowRight,
   AlertCircle,
   Trash2,
+  History,
 } from 'lucide-react';
 
 export default function App() {
@@ -57,7 +59,7 @@ export default function App() {
   const [currentMatch, setCurrentMatch] = useState<Match | null>(null);
 
   // Tab views
-  const [activeTab, setActiveTab] = useState<'scoring' | 'scorecard' | 'commentary' | 'charts'>('scoring');
+  const [activeTab, setActiveTab] = useState<'scoring' | 'scorecard' | 'commentary' | 'charts' | 'history'>('scoring');
 
   // Modals state
   const [showNewMatchModal, setShowNewMatchModal] = useState(false);
@@ -532,6 +534,14 @@ export default function App() {
   const handleSelectMatch = (m: Match) => {
     setActiveMatchId(m.id);
     setCurrentMatch(m);
+    setActiveTab(m.status === 'completed' ? 'scorecard' : 'scoring');
+  };
+
+  // Open any saved match directly to its Full Scorecard
+  const handleViewMatchScorecard = (m: Match) => {
+    setActiveMatchId(m.id);
+    setCurrentMatch(m);
+    setActiveTab('scorecard');
   };
 
   const handleDeleteMatch = (id: string) => {
@@ -671,6 +681,7 @@ export default function App() {
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveTab('charts')}
                 className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 shrink-0 ${
                   activeTab === 'charts'
@@ -680,6 +691,19 @@ export default function App() {
               >
                 <BarChart2 className="w-3.5 h-3.5" />
                 <span>Worm & Charts</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('history')}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 shrink-0 ${
+                  activeTab === 'history'
+                    ? 'bg-slate-800 text-emerald-400 shadow-sm border border-slate-700/80'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <History className="w-3.5 h-3.5" />
+                <span>History ({matches.length})</span>
               </button>
             </div>
 
@@ -737,6 +761,23 @@ export default function App() {
             {/* TAB 4: CHARTS & STATS */}
             {activeTab === 'charts' && (
               <MatchCharts match={currentMatch} />
+            )}
+
+            {/* TAB 5: SAVED MATCH HISTORY & SCORECARDS */}
+            {activeTab === 'history' && (
+              <MatchHistory
+                matches={matches}
+                activeMatchId={currentMatch.id}
+                onViewScorecard={handleViewMatchScorecard}
+                onResumeMatch={handleSelectMatch}
+                onDeleteMatch={handleDeleteMatch}
+                onNewMatchClick={() => setShowNewMatchModal(true)}
+                onImportSuccess={(imported) => {
+                  const reloaded = getStoredMatches().map((m) => sanitizeMatchPlayerNames(m));
+                  setMatches(reloaded);
+                  setCurrentMatch(sanitizeMatchPlayerNames(imported));
+                }}
+              />
             )}
           </>
         )}
@@ -858,12 +899,14 @@ export default function App() {
         matches={matches}
         activeMatchId={currentMatch?.id || null}
         onSelectMatch={handleSelectMatch}
+        onViewScorecard={handleViewMatchScorecard}
         onDeleteMatch={handleDeleteMatch}
         onClearAllMatches={handleClearAllMatches}
         onNewMatchClick={() => setShowNewMatchModal(true)}
         onImportSuccess={(imported) => {
-          setMatches(getStoredMatches());
-          setCurrentMatch(imported);
+          const reloaded = getStoredMatches().map((m) => sanitizeMatchPlayerNames(m));
+          setMatches(reloaded);
+          setCurrentMatch(sanitizeMatchPlayerNames(imported));
           setShowArchiveModal(false);
         }}
       />

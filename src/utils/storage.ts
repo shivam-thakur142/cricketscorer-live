@@ -98,7 +98,26 @@ export function clearAllMatches(): void {
 export function exportMatchJSON(match: Match): void {
   const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(match, null, 2));
   const downloadAnchor = document.createElement('a');
-  const filename = `${match.teamA.shortName}_vs_${match.teamB.shortName}_${new Date(match.date).toISOString().slice(0, 10)}.json`;
+  const safeDate = match.date || new Date().toISOString().slice(0, 10);
+  const filename = `${match.teamA.shortName}_vs_${match.teamB.shortName}_${safeDate}.json`;
+  downloadAnchor.setAttribute('href', dataStr);
+  downloadAnchor.setAttribute('download', filename);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+export function exportAllMatchesJSON(matches: Match[]): void {
+  const payload = {
+    app: 'CricketScorer Offline',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    matches,
+  };
+  const dataStr =
+    'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+  const downloadAnchor = document.createElement('a');
+  const filename = `CricketScorer_All_Matches_${new Date().toISOString().slice(0, 10)}.json`;
   downloadAnchor.setAttribute('href', dataStr);
   downloadAnchor.setAttribute('download', filename);
   document.body.appendChild(downloadAnchor);
@@ -112,6 +131,26 @@ export function importMatchJSON(file: File): Promise<Match> {
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target?.result as string);
+        // Support importing either a single match or a full backup bundle
+        if (Array.isArray(parsed?.matches) && parsed.matches.length > 0) {
+          const validMatches = parsed.matches.filter(
+            (m: Match) => m && m.id && m.teamA && m.teamB && m.innings1
+          );
+          if (validMatches.length === 0) {
+            throw new Error('No valid matches found in backup file');
+          }
+          const existing = getStoredMatches();
+          const mergedMap = new Map<string, Match>();
+          existing.forEach((m) => mergedMap.set(m.id, m));
+          validMatches.forEach((m: Match) => mergedMap.set(m.id, m));
+          const merged = Array.from(mergedMap.values()).sort(
+            (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
+          );
+          localStorage.setItem(STORAGE_KEY_MATCHES, JSON.stringify(merged));
+          setActiveMatchId(validMatches[0].id);
+          resolve(validMatches[0]);
+          return;
+        }
         if (!parsed.id || !parsed.teamA || !parsed.teamB || !parsed.innings1) {
           throw new Error('Invalid cricket match JSON schema');
         }

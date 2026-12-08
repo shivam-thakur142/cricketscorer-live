@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Match, Innings, Team } from '../types/cricket';
 import { Printer, Copy, Check } from 'lucide-react';
 
@@ -11,6 +11,10 @@ export const FullScorecard: React.FC<FullScorecardProps> = ({ match }) => {
     match.currentInningsNumber || 1
   );
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setSelectedInnings(match.innings2 ? match.currentInningsNumber || 1 : 1);
+  }, [match.id, match.currentInningsNumber, Boolean(match.innings2)]);
 
   const inn1 = match.innings1;
   const inn2 = match.innings2;

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Match } from '../types/cricket';
-import { X, Play, Trash2, Download, Upload, Plus, Calendar, Trophy, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { X, Play, Trash2, Download, Upload, Plus, Calendar, Trophy, AlertTriangle, CheckCircle2, FileText } from 'lucide-react';
 import { exportMatchJSON, importMatchJSON, createNewQuickMatch } from '../utils/storage';
 
 interface MatchesArchiveModalProps {
@@ -9,6 +9,7 @@ interface MatchesArchiveModalProps {
   matches: Match[];
   activeMatchId: string | null;
   onSelectMatch: (match: Match) => void;
+  onViewScorecard?: (match: Match) => void;
   onDeleteMatch: (id: string) => void;
   onNewMatchClick: () => void;
   onImportSuccess: (importedMatch: Match) => void;
@@ -21,6 +22,7 @@ export const MatchesArchiveModal: React.FC<MatchesArchiveModalProps> = ({
   matches,
   activeMatchId,
   onSelectMatch,
+  onViewScorecard,
   onDeleteMatch,
   onNewMatchClick,
   onImportSuccess,
@@ -216,14 +218,20 @@ export const MatchesArchiveModal: React.FC<MatchesArchiveModalProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1 font-mono">
-                        <span>{m.teamA.shortName} vs {m.teamB.shortName}</span>
-                        <span>·</span>
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-400 mt-1 font-mono">
                         <span>{m.settings.totalOvers} ov</span>
                         <span>·</span>
-                        <span className="text-slate-300 font-bold">
-                          {m.innings1.battingTeamName}: {m.innings1.totalRuns}/{m.innings1.totalWickets}
+                        <span className="text-slate-200 font-bold">
+                          {m.innings1.battingTeamName}: {m.innings1.totalRuns}/{m.innings1.totalWickets} ({m.innings1.displayOvers})
                         </span>
+                        {m.innings2 && (
+                          <>
+                            <span>·</span>
+                            <span className="text-slate-200 font-bold">
+                              {m.innings2.battingTeamName}: {m.innings2.totalRuns}/{m.innings2.totalWickets} ({m.innings2.displayOvers})
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       {m.result ? (
@@ -240,13 +248,13 @@ export const MatchesArchiveModal: React.FC<MatchesArchiveModalProps> = ({
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
                       <button
                         type="button"
                         onClick={() => exportMatchJSON(m)}
                         title="Download JSON backup"
                         aria-label="Download JSON backup"
-                        className="min-h-[38px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                        className="min-h-[36px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -257,11 +265,25 @@ export const MatchesArchiveModal: React.FC<MatchesArchiveModalProps> = ({
                         onClick={() => setMatchToDelete(m)}
                         title={`Delete ${m.title}`}
                         aria-label={`Delete match ${m.title}`}
-                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700/80 hover:border-rose-700/70 text-slate-300 hover:text-rose-300 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold"
+                        className="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700/80 hover:border-rose-700/70 text-slate-300 hover:text-rose-300 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold"
                       >
                         <Trash2 className="w-3.5 h-3.5 text-rose-400" />
                         <span>Delete</span>
                       </button>
+
+                      {onViewScorecard && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onViewScorecard(m);
+                            onClose();
+                          }}
+                          className="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>Scorecard</span>
+                        </button>
+                      )}
 
                       <button
                         type="button"
@@ -269,7 +291,7 @@ export const MatchesArchiveModal: React.FC<MatchesArchiveModalProps> = ({
                           onSelectMatch(m);
                           onClose();
                         }}
-                        className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+                        className="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{isActive ? 'Continue' : 'Open'}</span>
